@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptosystem & Security Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#090d16',
+                            card: '#111827',
+                            border: '#1f2937',
+                            emerald: '#10b981',
+                            cyan: '#06b6d4',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                            dimText: '#9ca3af'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Merriweather', 'serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- jsPDF & AutoTable for Direct PDF Report Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        /* Custom Styling & Grid Effects */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-tech {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Scanline / Grid background overlay */
+        .bg-cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .light .bg-cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        }
+
+        /* Glowing Effects */
+        .glow-emerald {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        /* Dynamic Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-[#090d16] text-gray-100 transition-colors duration-300 min-h-screen flex flex-col bg-cyber-grid">
+
+    <!-- TOP SYSTEM STATUS BAR / NAVIGATION -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#090d16]/80 border-b border-gray-800 dark:border-gray-800 dark:bg-[#090d16]/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between font-tech text-xs">
+            
+            <!-- System Identity / Terminal Status -->
+            <div class="flex items-center space-x-3">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="font-bold tracking-wider text-emerald-400 uppercase hidden sm:inline" id="header-sys-name">CRYPTOSYS_OS v2.4</span>
+                <span class="text-gray-500">|</span>
+                <span class="text-gray-400 truncate max-w-[150px] sm:max-w-none" id="header-status">SYS_STATUS: SECURE</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-sans tracking-wide">
+                <a href="#work" class="text-gray-300 hover:text-emerald-400 transition-colors">Project</a>
+                <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors">About &amp; Skill</a>
+                <a href="#timeline" class="text-gray-300 hover:text-purple-400 transition-colors">Timeline</a>
+                <a href="#references" class="text-gray-300 hover:text-pink-400 transition-colors">Reference</a>
+                <a href="#contact" class="text-gray-300 hover:text-emerald-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Controls (Clock) -->
+            <div class="flex items-center space-x-4">
+                <div class="text-gray-400 hidden lg:block" id="sys-clock">00:00:00 UTC</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative pt-6 pb-12 border-b border-gray-800/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Main Hero Hook -->
+                <div class="lg:col-span-8 space-y-6">
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-editorial font-bold tracking-tight text-white leading-tight uppercase" id="hero-name">
+                        MUHAMMAD KHAIRUL AFFAN
+                    </h1>
+                    <p class="text-lg sm:text-xl font-mono text-cyan-400 tracking-tight" id="hero-title">
+                        Mathematics Undergraduate | Cryptographic Mathematics & Data Analytics Student
+                    </p>
+                    <p class="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl font-sans" id="hero-bio">
+                        An analytical and detail-oriented Mathematics undergraduate with a strong academic background in mathematical sciences and problem-solving. Eager to apply analytical skills and project experience to support business operations, marketing, and financial activities.
+                    </p>
+
+                    <!-- CTAs & Action Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-4 font-tech text-sm">
+                        <a href="#work" class="px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                            <span>Explore Projects</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 hover:border-gray-500 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-purple-400"></i>
+                            <span>Contact</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right System Status Panel -->
+                <div class="lg:col-span-4 rounded-xl bg-gray-900/90 border border-gray-800 p-6 shadow-2xl font-tech text-xs space-y-4">
+                    <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                        <span class="text-gray-400 uppercase tracking-wider">ACADEMIC_TELEMETRY</span>
+                        <span class="text-emerald-400 font-bold" id="telemetry-status">[ACTIVE_STUDENT]</span>
+                    </div>
+
+                    <div class="space-y-3 font-mono">
+                        <div>
+                            <div class="text-gray-500 text-[10px] uppercase">Final Year Project</div>
+                            <div class="text-gray-200 font-medium" id="telemetry-focus">Three Party Key Exchange using Elzaki Transform</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-500 text-[10px] uppercase">Location &amp; Institution</div>
+                            <div class="text-gray-300" id="telemetry-location">Seremban, Negeri Sembilan • B.Sc. (Hons.) Mathematics, UiTM</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-500 text-[10px] uppercase">Current CGPA &amp; Honors</div>
+                            <div class="text-gray-300" id="telemetry-cgpa">B.Sc: 3.72 | Dip: 3.74 (ANC)</div>
+                        </div>
+                        <div class="pt-2 border-t border-gray-800/80 flex justify-between items-center text-[11px]">
+                            <span class="text-gray-500">Contact Phone:</span>
+                            <span class="text-emerald-400 font-bold" id="telemetry-phone">0146202254</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS (EDITORIAL + TECH SYSTEM CARDS) -->
+        <section id="work" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-800 pb-4">
+                <div>
+                    <div class="font-tech text-xs text-emerald-400 tracking-wider uppercase mb-1">// MATHEMATICAL_RESEARCH_&_DATA_MINING</div>
+                    <h2 class="text-3xl sm:text-4xl font-editorial font-bold text-white">My Projects</h2>
+                </div>
+                <!-- Filter Badges -->
+                <div class="flex flex-wrap gap-2 font-tech text-xs" id="project-filters">
+                    <!-- Dynamic Filters Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+                <!-- Dynamic Project Cards Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ABOUT & BACKGROUND SECTION -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-gray-800/80 pt-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="font-tech text-xs text-cyan-400 tracking-wider uppercase">// ACADEMIC_PROFILE &amp; SUMMARY</div>
+                <h2 class="text-3xl sm:text-4xl font-editorial font-bold text-white">Mathematical Rigor &amp; Data Problem Solving</h2>
+                <div class="prose prose-invert text-gray-400 space-y-4 text-sm leading-relaxed" id="about-text">
+                    <!-- Bio Text Dynamic -->
+                </div>
+                
+                <!-- Achievements Block -->
+                <div class="p-4 rounded-xl bg-gray-900 border border-gray-800 font-tech text-xs space-y-3">
+                    <div class="flex justify-between items-center text-gray-300 border-b border-gray-800 pb-2">
+                        <span class="font-bold text-amber-400"><i class="fa-solid fa-award mr-2"></i>Honors &amp; Leadership Accomplishments</span>
+                    </div>
+                    <ul class="space-y-2 text-gray-300 font-sans text-xs" id="achievements-list">
+                        <!-- Dynamic list -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skills Matrix Section -->
+            <div class="lg:col-span-7 space-y-8">
+                <div class="space-y-4">
+                    <div class="font-tech text-xs text-purple-400 tracking-wider uppercase">// SKILL</div>
+                    <h3 class="text-2xl font-sans font-semibold text-white">SKILL</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="skills-matrix">
+                        <!-- Dynamic Skill Categories -->
+                    </div>
+                </div>
+
+                <!-- Currently Learning Block -->
+                <div class="space-y-4 pt-2 border-t border-gray-800/80">
+                    <div class="font-tech text-xs text-cyan-400 tracking-wider uppercase">// CONTINUOUS_DEVELOPMENT</div>
+                    <h3 class="text-xl font-sans font-semibold text-white">CURRENTLY LEARNING</h3>
+                    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                        <div class="flex flex-wrap gap-2.5" id="currently-learning-matrix">
+                            <!-- Dynamic Currently Learning Badges -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK & ACADEMIC TIMELINE -->
+        <section id="timeline" class="space-y-8 border-t border-gray-800/80 pt-16">
+            <div>
+                <div class="font-tech text-xs text-purple-400 tracking-wider uppercase">// CHRONOLOGY_LOG</div>
+                <h2 class="text-3xl sm:text-4xl font-editorial font-bold text-white">Education & Work Experience</h2>
+            </div>
+
+            <!-- Timeline Items -->
+            <div class="relative border-l-2 border-gray-800 ml-3 sm:ml-6 space-y-10 pl-6 sm:pl-8" id="timeline-container">
+                <!-- Dynamic Timeline Items -->
+            </div>
+        </section>
+
+        <!-- ACADEMIC REFERENCES SECTION -->
+        <section id="references" class="space-y-8 border-t border-gray-800/80 pt-16">
+            <div>
+                <div class="font-tech text-xs text-pink-400 tracking-wider uppercase">// VERIFIED_REFERENCES</div>
+                <h2 class="text-3xl sm:text-4xl font-editorial font-bold text-white">Academic Supervisors & Lecturers</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="references-container">
+                <!-- Dynamic References -->
+            </div>
+        </section>
+
+        <!-- CONTACT & FOOTER SECTION -->
+        <section id="contact" class="rounded-2xl bg-gradient-to-br from-gray-900 via-[#0d1322] to-gray-950 border border-gray-800 p-8 sm:p-12 text-center space-y-8 shadow-2xl relative overflow-hidden">
+            <!-- Background Glow Accent -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-2xl mx-auto space-y-4 relative z-10">
+                <div class="font-tech text-xs text-emerald-400 tracking-wider uppercase">// INITIALIZE_COMMUNICATION</div>
+                <h2 class="text-3xl sm:text-5xl font-editorial font-bold text-white">Let’s Connect &amp; Collaborate</h2>
+            </div>
+
+            <!-- Direct Contact Actions -->
+            <div class="flex flex-wrap justify-center items-center gap-4 relative z-10 font-tech text-sm">
+                <button onclick="copyEncryptedEmail()" class="px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-3">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span id="contact-email-btn">Email: affankhairul6@gmail.com</span>
+                </button>
+                <button onclick="copyPhoneNumber()" class="px-8 py-4 rounded-xl bg-gray-800 hover:bg-gray-700 text-white border border-gray-700 transition-all flex items-center gap-3">
+                    <i class="fa-solid fa-phone text-cyan-400"></i>
+                    <span>Phone: 0146202254</span>
+                </button>
+            </div>
+
+            <!-- Social Links Matrix -->
+            <div class="flex justify-center items-center gap-6 pt-6 border-t border-gray-800/60 relative z-10 font-tech text-xs" id="social-links">
+                <!-- Dynamic Social Icons -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800/80 bg-gray-950/60 py-6 font-tech text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                © <span id="footer-year">2026</span> <span id="footer-author">MUHAMMAD KHAIRUL AFFAN</span>. All Rights Reserved.
+            </div>
+            <div class="flex items-center space-x-4 text-gray-400">
+                <span>MATHEMATICS & CRYPTOGRAPHY</span>
+                <span>•</span>
+                <span>UITM MALAYSIA</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL FOR CASE STUDY DETAILS -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-gray-900 border border-gray-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative text-gray-200">
+            <!-- Modal Header OS Style -->
+            <div class="sticky top-0 bg-gray-950 px-6 py-4 border-b border-gray-800 flex justify-between items-center z-20 font-tech text-xs">
+                <div class="flex items-center space-x-2">
+                    <span class="h-3 w-3 rounded-full bg-red-500 cursor-pointer" onclick="closeModal()"></span>
+                    <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                    <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                    <span class="ml-4 text-gray-400 font-mono" id="modal-file-path">/case-studies/project.md</span>
+                </div>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 sm:p-8 space-y-6" id="modal-body">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-emerald-500 text-gray-950 font-tech font-bold text-xs shadow-xl flex items-center gap-3 transition-opacity">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Message copied to clipboard!</span>
+    </div>
+
+    <!-- MAIN EDITABLE PORTFOLIO DATA & SCRIPT LOGIC -->
+    <script>
+        /**
+         * =========================================================================
+         * CENTRAL EDITABLE PORTFOLIO DATA CONFIGURATION
+         * Updated directly from MUHAMMAD KHAIRUL AFFAN's Resume
+         * =========================================================================
+         */
+        const PORTFOLIO_DATA = {
+            system: {
+                sysName: "AFFAN_MATH_OS v2.5",
+                statusText: "SYS_STATUS: MATHEMATICAL_PRIME_ACTIVE"
+            },
+            profile: {
+                name: "MUHAMMAD KHAIRUL AFFAN",
+                title: "Bachelor of Science (Hons.) Mathematics",
+                bio: "An analytical and detail-oriented Mathematics undergraduate with a strong academic background in mathematical sciences and problem-solving. Eager to apply analytical skills and project experience to support business operations, marketing, and financial activities while contributing to an efficient and dynamic work environment.",
+                location: "Seremban, Negeri Sembilan • B.Sc. (Hons.) Mathematics, UiTM",
+                primaryFocus: "Three Party Key Exchange using Elzaki Transform",
+                email: "affankhairul6@gmail.com",
+                phone: "0146202254",
+                muet: "BAND 4.0",
+                cgpaBsc: "3.72",
+                cgpaDip: "3.74 (Anugerah Naib Canselor)",
+                github: "https://github.com/affankhairul6-create/Portfolio",
+                linkedin: "https://www.linkedin.com/in/khairul-affan-70ab11431",
+            },
+            about: {
+                textBlocks: [
+                    "Currently pursuing Bachelor of Science (Hons.) Mathematics at Universiti Teknologi MARA (UiTM), maintaining a high academic standing with a CGPA of 3.72.",
+                    "Graduated with the prestigious Anugerah Naib Canselor (ANC) for Diploma in Mathematical Science (CGPA 3.74). Focused on Cryptography, numerical calculations, and data mining analytics.",
+                    "Demonstrated leadership capabilities as an appointed Council Member of the Student Leadership Council (SLC) at KPPIM UiTM Segamat."
+                ]
+            },
+            achievements: [
+                "Graduated with Anugerah Naib Canselor (ANC), Diploma in Mathematical Science (CGPA: 3.74).",
+                "Appointed Council Member, Student Leadership Council (SLC), KPPIM UiTM Segamat.",
+                "Achieved MUET BAND 4.0 Proficiency.",
+                "Maintained consistently high academic honors throughout Degree (CGPA: 3.72) and Diploma (CGPA: 3.74)."
+            ],
+            skills: [
+                {
+                    category: "Mathematical & Analytical",
+                    color: "emerald",
+                    items: ["Cryptography", "Mathematical Analysis", "Statistical Modeling", "WEKA Data Mining", "Numerical Optimization"]
+                },
+                {
+                    category: "Technical Software & Tools",
+                    color: "cyan",
+                    items: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint", "Canva", "Video Editing"]
+                },
+                {
+                    category: "Soft Skills & Leadership",
+                    color: "purple",
+                    items: ["Communication", "Independent Problem Solving", "Flexible Adaptability", "Teamwork & Collaboration"]
+                },
+                {
+                    category: "Languages Spoken",
+                    color: "pink",
+                    items: ["English (MUET Band 4.0)", "Malay (Native)"]
+                }
+            ],
+            currentlyLearning: ["Python", "Power BI", "SQL", "Data Visualization"],
+            projects: [
+                {
+                    id: "fyp-elzaki-key-exchange",
+                    title: "Three-Party Key Exchange using Elzaki Transform",
+                    category: "Cryptography",
+                    year: "2025 – Present (FYP)",
+                    shortDesc: "Final Year Project • Cryptography & Mathematical Modeling at UiTM Seremban. Developing a secure three-party cryptographic key agreement scheme using integral Elzaki transformation.",
+                    hash: "sha256: e1z4...k13k",
+                    isCipherVisual: true,
+                    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
+                    details: {
+                        problem: "Conventional multi-party key exchange protocols often require heavy modular exponentiation overhead and complex key distribution rounds across three communicating parties.",
+                        solution: "Constructed an algebraic three-party key exchange scheme utilizing the integral properties of the Elzaki Transform, allowing three entities to derive a shared secret key efficiently and securely.",
+                        techStack: ["Cryptography", "Mathematical Modeling", "Elzaki Transform", "Differential Equations", "Cryptanalysis"],
+                        metrics: "UiTM Seremban Final Year Project • Linear key-derivation complexity for 3-party secure communication.",
+                        demoUrl: "#",
+                        paperUrl: "#"
+                    }
+                },
+                {
+                    id: "telecom-customer-churn-prediction",
+                    title: "Classification Models for Telecom Customer Churn Prediction",
+                    category: "Data Mining",
+                    year: "June 2026 (ISP565)",
+                    shortDesc: "Data Mining • WEKA & Classification Modeling at UiTM Seremban. Prepared 7,043 IBM Telco records and benchmarked Naïve Bayes, J48, and Random Forest to predict customer churn.",
+                    hash: "sha256: isp565...ch80",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                    details: {
+                        problem: "Customer churn directly impacts telecom profitability, and raw subscriber datasets (IBM Telco Dataset: 7,043 records, 21 attributes) suffer from missing values, scale disparities, and redundant features that degrade predictive accuracy.",
+                        solution: "Executed a full WEKA preprocessing pipeline: imputed 11 missing TotalCharges values via mean replacement, verified zero IQR outliers, normalized and equal-width discretized numeric attributes (tenure, MonthlyCharges, TotalCharges), engineered a composite PhoneFeature attribute, and applied Information Gain Ranking (InfoGainAttributeEval) to reduce 21 attributes down to 13 key predictors. Evaluated Naïve Bayes, J48, and Random Forest across 10/20/30-fold CV and 70:30 / 80:20 splits.",
+                        techStack: ["WEKA Data Mining", "J48 Decision Tree", "Random Forest", "Naïve Bayes", "InfoGain Feature Selection", "Data Preprocessing"],
+                        metrics: "80.33% Peak Accuracy (J48, 10-fold CV) • 65.7% Churn Class Precision (70:30 Split) • 7,043 Records • 13 Selected Features",
+                        reportData: {
+                            course: "ISP565 — Data Mining (Session March 2026 – August 2026)",
+                            institution: "College of Computing, Informatics and Mathematics, UiTM Cawangan Negeri Sembilan (Kampus Seremban)",
+                            classGroup: "N4CS2495B1 / N4CS2494B1 • Submitted 20 June 2026",
+                            lecturers: ["Madam RozianiWati Binti Yusof", "Madam Haslinda Binti Noradzan"],
+                            team: [
+                                { id: "2025302773", name: "Muhamad Syakir Bin Mohd Sohib" },
+                                { id: "2025157025", name: "Muhammad Alif Naufal Bin Azemi" },
+                                { id: "2025120179", name: "Eiman Nazeefy Bin Ezral Ezani" },
+                                { id: "2025236406", name: "Muhammad Nazim Bin Mohd Saleh" },
+                                { id: "2025186059", name: "Muhammad Khairul Affan Bin Mustapaf" }
+                            ],
+                            objectives: [
+                                "Prepare the IBM Telco Customer Churn dataset (7,043 instances, 21 attributes) through systematic cleaning, transformation, and attribute reduction in WEKA.",
+                                "Identify the key demographic, service, and account attributes carrying the greatest predictive weight for customer churn.",
+                                "Build and benchmark Naïve Bayes, J48, and Random Forest classifiers across k-fold cross-validation (k=10, 20, 30) and percentage splits (70:30, 80:20)."
+                            ],
+                            preprocessingPipeline: [
+                                { step: "1. Selection & Cleaning", detail: "Set 'Churn' (Yes/No) as target class; removed non-predictive 'customerID'; imputed 11 missing TotalCharges entries (0.16%) with column mean (2283.3); verified 0 outliers and 0 extreme values via IQR." },
+                                { step: "2. Transformation", detail: "Scaled tenure, MonthlyCharges, and TotalCharges to [0, 1] via Normalize; applied 3-bin Equal-Width Discretization; engineered 'PhoneFeature' (No Phone / Single Line / Multiple Lines) from PhoneService & MultipleLines." },
+                                { step: "3. Reduction (InfoGain)", detail: "Ranked attributes with InfoGainAttributeEval + Ranker (threshold ≥ 0.0217), retaining 13 informative attributes and dropping 6 low-gain features (e.g., gender 0.00005, PhoneFeature 0.00116)." }
+                            ],
+                            topAttributes: [
+                                { rank: 1, name: "Contract", gain: "0.1420" },
+                                { rank: 2, name: "OnlineSecurity", gain: "0.0933" },
+                                { rank: 3, name: "TechSupport", gain: "0.0909" },
+                                { rank: 4, name: "InternetService", gain: "0.0802" },
+                                { rank: 5, name: "tenure", gain: "0.0793" },
+                                { rank: 6, name: "OnlineBackup", gain: "0.0675" },
+                                { rank: 7, name: "PaymentMethod", gain: "0.0642" },
+                                { rank: 8, name: "DeviceProtection", gain: "0.0634" },
+                                { rank: 9, name: "StreamingMovies", gain: "0.0462" },
+                                { rank: 10, name: "StreamingTV", gain: "0.0460" },
+                                { rank: 11, name: "PaperlessBilling", gain: "0.0277" },
+                                { rank: 12, name: "MonthlyCharges", gain: "0.0218" }
+                            ],
+                            beforeReductionBenchmarks: [
+                                { model: "Naïve Bayes", cv10: "73.02%", cv20: "73.04%", cv30: "73.04%", split70: "73.22%", split80: "73.31%" },
+                                { model: "J48 (Best)", cv10: "79.85%", cv20: "79.65%", cv30: "79.78%", split70: "79.04%", split80: "77.88%" },
+                                { model: "Random Forest", cv10: "79.07%", cv20: "79.04%", cv30: "79.04%", split70: "78.93%", split80: "77.80%" }
+                            ],
+                            afterReductionJ48: [
+                                { config: "10-Fold Cross-Validation", accuracy: "80.33%", churnPrecision: "0.614", churnRecall: "0.450", fMeasure: "0.519", rocArea: "0.801" },
+                                { config: "20-Fold Cross-Validation", accuracy: "80.24%", churnPrecision: "0.614", churnRecall: "0.440", fMeasure: "0.513", rocArea: "0.804" },
+                                { config: "30-Fold Cross-Validation", accuracy: "80.33%", churnPrecision: "0.615", churnRecall: "0.446", fMeasure: "0.517", rocArea: "0.800" },
+                                { config: "Percentage Split (70:30)", accuracy: "79.66%", churnPrecision: "0.657", churnRecall: "0.421", fMeasure: "0.514", rocArea: "0.808" },
+                                { config: "Percentage Split (80:20)", accuracy: "78.90%", churnPrecision: "0.618", churnRecall: "0.416", fMeasure: "0.497", rocArea: "0.816" }
+                            ],
+                            conclusion: "J48 consistently outperformed Random Forest and Naïve Bayes across every validation setting. Feature reduction via Information Gain boosted J48 10-fold CV accuracy from 79.85% to 80.33% and raised minority Churn-class precision from 0.593 to 0.614 (and up to 0.657 on the 70:30 split), confirming Contract type, Online Security, and Tech Support as primary churn drivers."
+                        },
+                        demoUrl: "#",
+                        paperUrl: "#"
+                    }
+                }
+            ],
+            timeline: [
+                {
+                    period: "MARCH 2025 - PRESENT",
+                    role: "Bachelor of Science (Hons.) Mathematics",
+                    organization: "Universiti Teknologi MARA (UiTM)",
+                    description: "Focusing on advanced mathematical modeling, differential equations, and applied cryptographic systems. Current CGPA: 3.72. Final Year Project: Development of Three Party Key Exchange using Elzaki Transform.",
+                    type: "DEGREE"
+                },
+                {
+                    period: "OCT 2022 - MARCH 2025",
+                    role: "Diploma in Mathematical Science",
+                    organization: "Universiti Teknologi MARA (UiTM)",
+                    description: "Graduated with Anugerah Naib Canselor (ANC) with CGPA of 3.74. Achieved MUET Band 4.0. Appointed Council Member of Student Leadership Council (SLC), KPPIM UiTM Segamat.",
+                    type: "DIPLOMA"
+                },
+                {
+                    period: "AUG 2023 - SEP 2023",
+                    role: "Sales Assistant",
+                    organization: "CARiNG Pharmacy",
+                    description: "Managed numerical data for inventory and sales reports. Calculated key performance metrics to support retail decision-making and updated company records.",
+                    type: "WORK EXPERIENCE"
+                },
+                {
+                    period: "JUN 2022 - AUG 2022",
+                    role: "Operation Assistant",
+                    organization: "Regime Freight and Logistic",
+                    description: "Executed data entry for logistics processes, applied statistical methods to track shipment efficiency, and visualized operational reports for executive management.",
+                    type: "WORK EXPERIENCE"
+                }
+            ],
+            references: [
+                {
+                    name: "Dr. Siti Afiqah Mohammad",
+                    role: "Senior Lecturer",
+                    institution: "UiTM Segamat",
+                    phone: "011-12135563",
+                    email: "sitiafiqah@uitm.edu.my"
+                },
+                {
+                    name: "Madam Nur Lina Abdullah",
+                    role: "Senior Lecturer | FYP Supervisor",
+                    institution: "UiTM Seremban",
+                    phone: "06-6342561",
+                    email: "lina7837@uitm.edu.my"
+                }
+            ]
+        };
+
+        /* =========================================================================
+         * SYSTEM RENDERING ENGINE & INTERACTIVE LOGIC
+         * ========================================================================= */
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeaderAndHero();
+            renderProjects();
+            renderAboutAndSkills();
+            renderTimeline();
+            renderReferences();
+            renderFooterAndContact();
+            startClock();
+        });
+
+        // Real-Time System Clock
+        function startClock() {
+            const clockEl = document.getElementById('sys-clock');
+            const updateTime = () => {
+                const now = new Date();
+                clockEl.textContent = now.toISOString().substring(11, 19) + " UTC";
+            };
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+
+        // Render Hero Section Data
+        function renderHeaderAndHero() {
+            document.getElementById('header-sys-name').textContent = PORTFOLIO_DATA.system.sysName;
+            document.getElementById('header-status').textContent = PORTFOLIO_DATA.system.statusText;
+            
+            document.getElementById('hero-name').textContent = PORTFOLIO_DATA.profile.name;
+            document.getElementById('hero-title').textContent = PORTFOLIO_DATA.profile.title;
+            document.getElementById('hero-bio').textContent = PORTFOLIO_DATA.profile.bio;
+
+            document.getElementById('telemetry-focus').textContent = PORTFOLIO_DATA.profile.primaryFocus;
+            document.getElementById('telemetry-location').textContent = PORTFOLIO_DATA.profile.location;
+            document.getElementById('telemetry-cgpa').textContent = `B.Sc: ${PORTFOLIO_DATA.profile.cgpaBsc} | Dip: ${PORTFOLIO_DATA.profile.cgpaDip}`;
+            document.getElementById('telemetry-phone').textContent = PORTFOLIO_DATA.profile.phone;
+        }
+
+        // Render Featured Project Cards & Filtering
+        let activeFilter = "ALL";
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const filterContainer = document.getElementById('project-filters');
+
+            // Extract unique categories
+            const categories = ["ALL", ...new Set(PORTFOLIO_DATA.projects.map(p => p.category))];
+            
+            // Render Filters
+            filterContainer.innerHTML = categories.map(cat => `
+                <button onclick="filterProjects('${cat}')" 
+                    class="px-3 py-1 rounded-md border transition-all ${activeFilter === cat ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 font-bold' : 'bg-gray-900 border-gray-800 text-gray-400 hover:border-gray-700'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            // Filter projects
+            const filtered = activeFilter === "ALL" 
+                ? PORTFOLIO_DATA.projects 
+                : PORTFOLIO_DATA.projects.filter(p => p.category === activeFilter);
+
+            // Render Cards
+            grid.innerHTML = filtered.map(project => `
+                <div class="group relative rounded-xl bg-gray-900/80 border border-gray-800 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-xl">
+                    <!-- OS Card Title Header Bar -->
+                    <div class="px-4 py-2 bg-gray-950 border-b border-gray-800 flex justify-between items-center font-tech text-xs text-gray-400">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span class="text-gray-300 font-mono">${project.category.toUpperCase()} // ${project.year}</span>
+                        </div>
+                        <span class="text-gray-500 text-[10px] font-mono">${project.hash}</span>
+                    </div>
+
+                    <!-- Project Image Preview -->
+                    <div class="relative h-48 sm:h-56 overflow-hidden bg-gray-950">
+                        ${project.isCipherVisual ? `
+                            <div class="w-full h-full p-4 font-mono text-[10px] sm:text-xs leading-relaxed select-none overflow-hidden bg-[#060a12] flex flex-col justify-between relative group-hover:bg-[#080d18] transition-colors">
+                                <div class="text-emerald-500/80 break-all tracking-wider">
+                                    0x9F8E2A7C4B1D6E0F 3A8C5E1B9D7F2A4C E[f(t)] = v ∫₀^∞ f(t)e^(-t/v)dt
+                                </div>
+                                <div class="text-cyan-400/75 break-all tracking-widest">
+                                    7B4E91C0A3F82D65 K_ABC = E⁻¹{E[P_A]·E[P_B]·E[P_C]} 4D8F1A9C6E2B7053
+                                </div>
+                                <div class="text-emerald-400/90 break-all tracking-wider font-semibold">
+                                    CIPHER_BLOCK_01: 8f4e2b9a1c7d6e305f8a2b4c9d1e7f3a 6c2e8a4f1b9d7e0c
+                                </div>
+                                <div class="text-purple-400/70 break-all tracking-widest">
+                                    C_1 = 3E9A7B2D5F1C8A4E  C_2 = 9B4D1F6A8C2E705B  C_3 = 5A1C8E3F7D2B9460
+                                </div>
+                                <div class="text-emerald-500/60 break-all tracking-wider">
+                                    SHA3-512::a94f8e2c1b7d603e9f4a8c2b5d1e7f3a9c0b4e8d2f6a1c7e3b9d5f0a8c4e2b1d
+                                </div>
+                                <div class="text-cyan-500/70 break-all tracking-widest">
+                                    [SESSION_KEY_VERIFIED] :: 0xE1Z4K13K_3PARTY_SYNC_OK :: 11010110 10011101
+                                </div>
+                            </div>
+                        ` : `
+                            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                        `}
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent pointer-events-none"></div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-6 space-y-3 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-editorial font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-400 font-sans leading-relaxed">
+                                ${project.shortDesc}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-800/60 flex items-center justify-between gap-2 font-tech text-xs">
+                            <button onclick="openReportView('${project.id}')" class="px-3.5 py-2 rounded-md bg-cyan-500/10 hover:bg-cyan-500 hover:text-gray-950 text-cyan-400 border border-cyan-500/30 transition-all font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-[11px]"></i> Report View
+                            </button>
+                            <button onclick="openModal('${project.id}')" class="px-4 py-2 rounded-md bg-gray-800 hover:bg-emerald-500 hover:text-gray-950 text-gray-200 transition-all font-semibold">
+                                View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProjects(cat) {
+            activeFilter = cat;
+            renderProjects();
+        }
+
+        // Render About & Skill Matrix
+        function renderAboutAndSkills() {
+            // Bio paragraphs
+            const bioContainer = document.getElementById('about-text');
+            bioContainer.innerHTML = PORTFOLIO_DATA.about.textBlocks.map(p => `<p>${p}</p>`).join('');
+
+            // Achievements List
+            const achievementsContainer = document.getElementById('achievements-list');
+            achievementsContainer.innerHTML = PORTFOLIO_DATA.achievements.map(a => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400 mt-1 text-[10px]"></i><span>${a}</span></li>`).join('');
+
+            // Skill Categories Matrix
+            const skillsContainer = document.getElementById('skills-matrix');
+            skillsContainer.innerHTML = PORTFOLIO_DATA.skills.map(skill => {
+                const badgeColorClass = {
+                    emerald: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+                    cyan: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
+                    purple: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
+                    pink: 'border-pink-500/30 text-pink-400 bg-pink-500/10'
+                }[skill.color] || 'border-gray-700 text-gray-300 bg-gray-800';
+
+                return `
+                    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800 space-y-3">
+                        <h4 class="font-tech text-xs font-bold uppercase tracking-wider text-gray-300 border-b border-gray-800 pb-2">
+                            ${skill.category}
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${skill.items.map(item => `
+                                <span class="px-2.5 py-1 rounded text-xs font-tech border ${badgeColorClass}">
+                                    ${item}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Currently Learning Badges
+            const learningContainer = document.getElementById('currently-learning-matrix');
+            learningContainer.innerHTML = PORTFOLIO_DATA.currentlyLearning.map(item => `
+                <span class="px-3 py-1.5 rounded-lg text-xs font-tech border border-cyan-500/40 text-cyan-300 bg-cyan-500/10 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    ${item}
+                </span>
+            `).join('');
+        }
+
+        // Render Timeline Events
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = PORTFOLIO_DATA.timeline.map(item => `
+                <div class="relative group">
+                    <!-- Timeline Node Indicator -->
+                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-4 w-4 rounded-full bg-gray-900 border-2 border-emerald-400 group-hover:bg-emerald-400 transition-colors"></span>
+                    
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 font-tech text-xs">
+                            <span class="text-emerald-400 font-bold">${item.period}</span>
+                            <span class="text-gray-600">•</span>
+                            <span class="px-2 py-0.5 rounded bg-gray-800 text-purple-300 text-[10px] uppercase font-mono">${item.type}</span>
+                        </div>
+                        <h3 class="text-lg font-sans font-bold text-white">${item.role}</h3>
+                        <div class="text-sm text-cyan-400 font-mono">${item.organization}</div>
+                        <p class="text-sm text-gray-400 pt-1 max-w-2xl font-sans">${item.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render References
+        function renderReferences() {
+            const container = document.getElementById('references-container');
+            container.innerHTML = PORTFOLIO_DATA.references.map(ref => `
+                <div class="p-6 rounded-xl bg-gray-900/90 border border-gray-800 space-y-3 font-tech text-xs">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-base font-sans font-bold text-white">${ref.name}</h3>
+                            <div class="text-cyan-400">${ref.role}</div>
+                            <div class="text-gray-400">${ref.institution}</div>
+                        </div>
+                        <i class="fa-solid fa-graduation-cap text-purple-400 text-lg"></i>
+                    </div>
+                    <div class="pt-3 border-t border-gray-800/80 space-y-1 font-mono text-gray-300">
+                        <div><i class="fa-solid fa-phone text-emerald-400 mr-2"></i>${ref.phone}</div>
+                        <div><i class="fa-solid fa-envelope text-emerald-400 mr-2"></i>${ref.email}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Footer and Social Links
+        function renderFooterAndContact() {
+            document.getElementById('footer-author').textContent = PORTFOLIO_DATA.profile.name;
+
+            const socialContainer = document.getElementById('social-links');
+            socialContainer.innerHTML = `
+                <a href="mailto:${PORTFOLIO_DATA.profile.email}" class="text-gray-400 hover:text-emerald-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-envelope text-base"></i> ${PORTFOLIO_DATA.profile.email}</a>
+                <a href="tel:${PORTFOLIO_DATA.profile.phone}" class="text-gray-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-phone text-base"></i> ${PORTFOLIO_DATA.profile.phone}</a>
+                <a href="${PORTFOLIO_DATA.profile.github}" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors flex items-center gap-1.5"><i class="fa-brands fa-github text-base"></i> GitHub</a>
+                <a href="${PORTFOLIO_DATA.profile.linkedin}" target="_blank" class="text-gray-400 hover:text-pink-400 transition-colors flex items-center gap-1.5"><i class="fa-brands fa-linkedin text-base"></i> LinkedIn</a>
+            `;
+        }
+
+        /* =========================================================================
+         * MODAL CASE STUDY & DIRECT PDF REPORT DOWNLOAD
+         * ========================================================================= */
+        function openReportView(projectId) {
+            const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            if (project.id === "telecom-customer-churn-prediction" && project.details.reportData) {
+                downloadTelcoReportPDF(project);
+                return;
+            }
+
+            openModal(projectId);
+        }
+
+        function downloadTelcoReportPDF(project) {
+            try {
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    showToast("PDF generator initializing, please try again...");
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: "mm", format: "a4" });
+                const r = project.details.reportData;
+
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 16;
+                const maxLineWidth = pageWidth - margin * 2;
+                let y = 22;
+
+                const checkPage = (needed = 14) => {
+                    if (y + needed > pageHeight - 18) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                };
+
+                const addHeading = (text) => {
+                    checkPage(14);
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(12);
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(text, margin, y);
+                    y += 2;
+                    doc.setDrawColor(16, 185, 129);
+                    doc.setLineWidth(0.5);
+                    doc.line(margin, y, pageWidth - margin, y);
+                    y += 6;
+                };
+
+                const addSubheading = (text) => {
+                    checkPage(10);
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(10.5);
+                    doc.setTextColor(30, 41, 59);
+                    doc.text(text, margin, y);
+                    y += 5;
+                };
+
+                const addParagraph = (text) => {
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(51, 65, 85);
+                    const lines = doc.splitTextToSize(text, maxLineWidth);
+                    lines.forEach((line) => {
+                        checkPage(6);
+                        doc.text(line, margin, y);
+                        y += 4.8;
+                    });
+                    y += 2;
+                };
+
+                // --- PAGE 1: COVER PAGE ---
+                doc.setFillColor(15, 23, 42);
+                doc.rect(0, 0, pageWidth, 42, "F");
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(11);
+                doc.setTextColor(255, 255, 255);
+                doc.text("COLLEGE OF COMPUTING, INFORMATICS AND MATHEMATICS", pageWidth / 2, 16, { align: "center" });
+                doc.text("UNIVERSITI TEKNOLOGI MARA CAWANGAN NEGERI SEMBILAN", pageWidth / 2, 23, { align: "center" });
+                doc.text("KAMPUS SEREMBAN", pageWidth / 2, 30, { align: "center" });
+
+                y = 56;
+                doc.setFontSize(13);
+                doc.setTextColor(16, 185, 129);
+                doc.text("GROUP PROJECT REPORT", pageWidth / 2, y, { align: "center" });
+                y += 10;
+
+                doc.setFontSize(16);
+                doc.setTextColor(15, 23, 42);
+                const titleLines = doc.splitTextToSize("CLASSIFICATION MODELS FOR TELECOM CUSTOMER CHURN PREDICTION", maxLineWidth);
+                titleLines.forEach((line) => {
+                    doc.text(line, pageWidth / 2, y, { align: "center" });
+                    y += 7;
+                });
+
+                y += 6;
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "grid",
+                    styles: { fontSize: 9.5, cellPadding: 3, textColor: [30, 41, 59] },
+                    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+                    body: [
+                        ["COURSE", "DATA MINING (ISP565)"],
+                        ["SESSION", "MARCH 2026 - AUGUST 2026"],
+                        ["CLASS", "N4CS2495B1 / N4CS2494B1"],
+                        ["LECTURERS", "MADAM ROZIANIWATI BINTI YUSOF\nMADAM HASLINDA BINTI NORADZAN"],
+                        ["DATE OF SUBMISSION", "20 JUNE 2026"]
+                    ]
+                });
+
+                y = doc.lastAutoTable.finalY + 10;
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "striped",
+                    styles: { fontSize: 9.5, cellPadding: 3 },
+                    headStyles: { fillColor: [16, 185, 129], textColor: [15, 23, 42], fontStyle: "bold" },
+                    head: [["STUDENT ID", "GROUP MEMBER NAME"]],
+                    body: r.team.map((m) => [m.id, m.name.toUpperCase()])
+                });
+
+                // --- PAGE 2+: REPORT BODY ---
+                doc.addPage();
+                y = 20;
+
+                addHeading("1.0 INTRODUCTION");
+                addParagraph("Customer retention is a major challenge in the telecommunications industry, where losing existing customers (churn) directly reduces revenue and profitability. Since acquiring new customers is more costly than retaining current ones, predicting churn has become a strategic priority for telecom companies (Erdem et al., 2021).");
+                addParagraph("For this project, the Telco Customer Churn dataset from IBM (Kaggle) was selected, containing 7,043 customer records and 21 attributes with Churn (Yes/No) as the binary target label. Using WEKA, this study executes systematic data understanding, preprocessing (cleaning, transformation, and attribute reduction), and evaluates Naïve Bayes, J48, and Random Forest classifiers.");
+
+                addSubheading("1.1 Problem Statement");
+                addParagraph(project.details.problem);
+
+                addSubheading("1.2 Objectives");
+                r.objectives.forEach((obj, idx) => {
+                    addParagraph(`${idx + 1}. ${obj}`);
+                });
+
+                addHeading("2.0 DATA ACQUISITION AND DATA UNDERSTANDING");
+                addParagraph("The IBM Telco Customer Churn dataset consists of 7,043 customer instances and 21 attributes spanning customer demographics, subscribed services, and billing/account details. Initial inspection identified 11 blank entries (0.16%) in the TotalCharges numeric attribute requiring imputation.");
+
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "grid",
+                    styles: { fontSize: 8.5, cellPadding: 2.5 },
+                    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+                    head: [["Attribute", "Min", "Max", "Mean", "Std. Deviation"]],
+                    body: [
+                        ["tenure (months)", "0", "72", "32.371", "24.559"],
+                        ["MonthlyCharges ($)", "18.25", "118.75", "64.762", "30.090"],
+                        ["TotalCharges ($)", "18.80", "8684.80", "2283.300", "2266.771"]
+                    ]
+                });
+                y = doc.lastAutoTable.finalY + 8;
+
+                addHeading("3.0 DATA PREPARATION IN WEKA");
+                r.preprocessingPipeline.forEach((step) => {
+                    addSubheading(step.step);
+                    addParagraph(step.detail);
+                });
+
+                addSubheading("3.3 Retained Attributes After Information Gain Ranking (Threshold >= 0.0217)");
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "striped",
+                    styles: { fontSize: 8.5, cellPadding: 2.2 },
+                    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+                    head: [["Rank", "Attribute Name", "Information Gain Value"]],
+                    body: [
+                        ...r.topAttributes.map((a) => [a.rank, a.name, a.gain]),
+                        [13, "Churn (Target Class)", "Yes / No"]
+                    ]
+                });
+                y = doc.lastAutoTable.finalY + 8;
+
+                addHeading("4.0 MODEL EVALUATION - CLASSIFICATION");
+                addSubheading("4.1 Classification Accuracy Before Attribute Reduction");
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "grid",
+                    styles: { fontSize: 8.5, cellPadding: 2.5 },
+                    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+                    head: [["Classifier", "CV (k=10)", "CV (k=20)", "CV (k=30)", "Split 70:30", "Split 80:20"]],
+                    body: r.beforeReductionBenchmarks.map((row) => [
+                        row.model,
+                        row.cv10,
+                        row.cv20,
+                        row.cv30,
+                        row.split70,
+                        row.split80
+                    ])
+                });
+                y = doc.lastAutoTable.finalY + 8;
+
+                addSubheading("4.2 Best Classifier (J48) Performance After Attribute Reduction (13 Attributes)");
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    theme: "grid",
+                    styles: { fontSize: 8.5, cellPadding: 2.5 },
+                    headStyles: { fillColor: [16, 185, 129], textColor: [15, 23, 42], fontStyle: "bold" },
+                    head: [["Evaluation Setup", "Accuracy", "Churn Precision", "Churn Recall", "F-Measure", "ROC Area"]],
+                    body: r.afterReductionJ48.map((row) => [
+                        row.config,
+                        row.accuracy,
+                        row.churnPrecision,
+                        row.churnRecall,
+                        row.fMeasure,
+                        row.rocArea
+                    ])
+                });
+                y = doc.lastAutoTable.finalY + 8;
+
+                addSubheading("4.3 Comparison Result and Best Model Evaluation");
+                addParagraph(r.conclusion);
+
+                addHeading("REFERENCES");
+                const references = [
+                    "Afkanpour, M., Hosseinzadeh, E., & Tabesh, H. (2024). Identify the most appropriate imputation method for handling missing values in clinical structured datasets. BMC Medical Research Methodology, 24(1), 188.",
+                    "El Attar, A., & El-Hajj, M. (2026). Explainable AI-driven customer churn prediction: a multi-model ensemble approach with SHAP-based feature analysis. Frontiers in Artificial Intelligence, 9, 1748799.",
+                    "Erdem, Z. U., Çalış, B., & Fırat, S. Ü. (2021). Customer churn prediction analysis in a telecommunication company with machine learning algorithms. Endüstri Mühendisliği, 32(3), 496-512.",
+                    "Fernandes, A. A. A., et al. (2023). Data preparation: A technological perspective and review. SN Computer Science, 4(4), 425.",
+                    "Gholamy, A., Kreinovich, V., & Kosheleva, O. (2018). Why 70/30 or 80/20 relation between training and testing sets: A pedagogical explanation. Int. J. Intelligent Technologies and Applied Statistics, 11(2), 105-111.",
+                    "Guyon, I., & Elisseeff, A. (2003). An introduction to variable and feature selection. Journal of Machine Learning Research, 3, 1157-1182.",
+                    "Witten, I. H., Frank, E., Hall, M. A., & Pal, C. J. (2017). Data mining: practical machine learning tools and techniques. Morgan Kaufmann.",
+                    "Zhou, Y., Chen, W., Sun, X., & Yang, D. (2023). Early warning of telecom enterprise customer churn based on ensemble learning. PLOS ONE, 18(10), e0292466."
+                ];
+                references.forEach((ref) => addParagraph(ref));
+
+                // Add page numbers across all pages
+                const totalPages = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= totalPages; i++) {
+                    doc.setPage(i);
+                    doc.setFont("helvetica", "normal");
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 116, 139);
+                    doc.text(`ISP565 Data Mining Report • Page ${i} of ${totalPages}`, pageWidth / 2, pageHeight - 10, { align: "center" });
+                }
+
+                doc.save("TELCO_CHURN_REPORT_2.pdf");
+                showToast("Downloading TELCO_CHURN_REPORT_2.pdf...");
+            } catch (err) {
+                console.error("PDF generation failed:", err);
+                showToast("Unable to generate PDF. Opening modal view instead.");
+                openModal(project.id);
+            }
+        }
+
+        function openModal(projectId) {
+            const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modal-file-path').textContent = `/projects/${project.id}.md`;
+            const modalBody = document.getElementById('modal-body');
+
+            const reportSectionHtml = project.details.reportData ? `
+                <div class="space-y-6 pt-4 border-t border-gray-800">
+                    <!-- Report Header Banner -->
+                    <div class="p-5 rounded-xl bg-gradient-to-r from-gray-950 via-gray-900 to-gray-950 border border-emerald-500/30 space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2 font-tech text-xs text-emerald-400">
+                            <span>// FULL_TECHNICAL_REPORT_ARCHIVE</span>
+                            <span>${project.details.reportData.classGroup}</span>
+                        </div>
+                        <h3 class="text-lg font-editorial font-bold text-white">${project.details.reportData.course}</h3>
+                        <p class="text-xs text-gray-400 font-sans">${project.details.reportData.institution}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-gray-800/80 text-xs">
+                            <div>
+                                <div class="font-tech text-[10px] uppercase text-cyan-400 mb-1">Lecturers</div>
+                                <ul class="text-gray-300 space-y-0.5 font-sans">
+                                    ${project.details.reportData.lecturers.map(l => `<li>• ${l}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="font-tech text-[10px] uppercase text-purple-400 mb-1">Group Members</div>
+                                <ul class="text-gray-300 space-y-0.5 font-sans">
+                                    ${project.details.reportData.team.map(m => `<li>• ${m.name} <span class="text-gray-500 font-mono text-[10px]">(${m.id})</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Objectives -->
+                    <div class="space-y-2">
+                        <h4 class="font-tech text-xs uppercase text-cyan-400 font-bold">// 1.2_STUDY_OBJECTIVES</h4>
+                        <ul class="space-y-1.5 text-sm text-gray-300 bg-gray-950/70 p-4 rounded-xl border border-gray-800">
+                            ${project.details.reportData.objectives.map((obj, idx) => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="font-tech text-xs text-emerald-400 font-bold mt-0.5">0${idx + 1}.</span>
+                                    <span>${obj}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- WEKA Preprocessing Pipeline -->
+                    <div class="space-y-2">
+                        <h4 class="font-tech text-xs uppercase text-purple-400 font-bold">// 3.0_WEKA_DATA_PREPARATION_PIPELINE</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${project.details.reportData.preprocessingPipeline.map(p => `
+                                <div class="p-4 rounded-xl bg-gray-950 border border-gray-800 space-y-1.5">
+                                    <div class="font-tech text-xs font-bold text-emerald-400">${p.step}</div>
+                                    <p class="text-xs text-gray-300 leading-relaxed">${p.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Top Information Gain Attributes -->
+                    <div class="space-y-2">
+                        <h4 class="font-tech text-xs uppercase text-amber-400 font-bold">// 3.3_RETAINED_PREDICTORS (INFORMATION_GAIN_RANKING)</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                            ${project.details.reportData.topAttributes.map(attr => `
+                                <div class="px-3 py-2 rounded-lg bg-gray-950 border border-gray-800 flex items-center justify-between font-tech text-xs">
+                                    <span class="text-gray-200 truncate"><span class="text-gray-500 mr-1">#${attr.rank}</span>${attr.name}</span>
+                                    <span class="text-cyan-400 font-bold ml-2">${attr.gain}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Classification Benchmarks Before & After Reduction -->
+                    <div class="space-y-4">
+                        <h4 class="font-tech text-xs uppercase text-emerald-400 font-bold">// 4.1_CLASSIFICATION_ACCURACY_BEFORE_REDUCTION</h4>
+                        <div class="overflow-x-auto rounded-xl border border-gray-800">
+                            <table class="w-full text-left font-tech text-xs">
+                                <thead class="bg-gray-950 text-gray-400 border-b border-gray-800">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Classifier</th>
+                                        <th class="px-4 py-2.5">CV (k=10)</th>
+                                        <th class="px-4 py-2.5">CV (k=20)</th>
+                                        <th class="px-4 py-2.5">CV (k=30)</th>
+                                        <th class="px-4 py-2.5">Split 70:30</th>
+                                        <th class="px-4 py-2.5">Split 80:20</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 bg-gray-900/60 text-gray-300">
+                                    ${project.details.reportData.beforeReductionBenchmarks.map(row => `
+                                        <tr class="${row.model.includes('Best') ? 'text-emerald-300 font-semibold bg-emerald-500/5' : ''}">
+                                            <td class="px-4 py-2.5">${row.model}</td>
+                                            <td class="px-4 py-2.5">${row.cv10}</td>
+                                            <td class="px-4 py-2.5">${row.cv20}</td>
+                                            <td class="px-4 py-2.5">${row.cv30}</td>
+                                            <td class="px-4 py-2.5">${row.split70}</td>
+                                            <td class="px-4 py-2.5">${row.split80}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 class="font-tech text-xs uppercase text-cyan-400 font-bold pt-2">// 4.2_J48_PERFORMANCE_AFTER_REDUCTION (13_ATTRIBUTES)</h4>
+                        <div class="overflow-x-auto rounded-xl border border-gray-800">
+                            <table class="w-full text-left font-tech text-xs">
+                                <thead class="bg-gray-950 text-gray-400 border-b border-gray-800">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Evaluation Setup</th>
+                                        <th class="px-4 py-2.5">Accuracy</th>
+                                        <th class="px-4 py-2.5">Churn Precision</th>
+                                        <th class="px-4 py-2.5">Churn Recall</th>
+                                        <th class="px-4 py-2.5">F-Measure</th>
+                                        <th class="px-4 py-2.5">ROC Area</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 bg-gray-900/60 text-gray-300">
+                                    ${project.details.reportData.afterReductionJ48.map((row, idx) => `
+                                        <tr class="${idx === 0 ? 'text-emerald-300 font-semibold bg-emerald-500/5' : ''}">
+                                            <td class="px-4 py-2.5">${row.config}</td>
+                                            <td class="px-4 py-2.5">${row.accuracy}</td>
+                                            <td class="px-4 py-2.5">${row.churnPrecision}</td>
+                                            <td class="px-4 py-2.5">${row.churnRecall}</td>
+                                            <td class="px-4 py-2.5">${row.fMeasure}</td>
+                                            <td class="px-4 py-2.5">${row.rocArea}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Report Key Findings -->
+                    <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-gray-200 leading-relaxed">
+                        <strong class="font-tech text-emerald-400 uppercase block mb-1">// 4.3_KEY_FINDINGS_&_BEST_MODEL_CONCLUSION</strong>
+                        ${project.details.reportData.conclusion}
+                    </div>
+                </div>
+            ` : '';
+
+            modalBody.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <div class="font-tech text-xs text-emerald-400 uppercase tracking-widest">${project.category} // ${project.year}</div>
+                        <h2 class="text-3xl font-editorial font-bold text-white mt-1">${project.title}</h2>
+                        <div class="font-tech text-xs text-gray-500 mt-1">${project.hash}</div>
+                    </div>
+
+                    ${project.isCipherVisual ? `
+                        <div class="w-full p-6 rounded-xl border border-emerald-500/30 bg-[#060a12] font-mono text-xs sm:text-sm leading-relaxed space-y-2.5 overflow-hidden shadow-inner">
+                            <div class="flex justify-between items-center text-[10px] text-gray-500 border-b border-gray-800 pb-2">
+                                <span>// ENCRYPTED_KEY_EXCHANGE_STREAM (ELZAKI_TRANSFORM_CIPHERTEXT)</span>
+                                <span class="text-emerald-400">256-BIT HEX</span>
+                            </div>
+                            <div class="text-emerald-400/90 break-all tracking-wider">
+                                0x9F8E2A7C4B1D6E0F 3A8C5E1B9D7F2A4C 7B4E91C0A3F82D65 4D8F1A9C6E2B7053
+                            </div>
+                            <div class="text-cyan-400/80 break-all tracking-widest">
+                                E[f(t)] = v ∫₀^∞ f(t)e^(-t/v)dt  ::  K_ABC = E⁻¹{E[P_A] · E[P_B] · E[P_C]}
+                            </div>
+                            <div class="text-emerald-300 break-all tracking-wider">
+                                CIPHER_A: 8f4e2b9a1c7d6e305f8a2b4c9d1e7f3a6c2e8a4f1b9d7e0c3a5f9b2d8e4c1a7f
+                            </div>
+                            <div class="text-purple-400/80 break-all tracking-wider">
+                                CIPHER_B: 3e9a7b2d5f1c8a4e9b4d1f6a8c2e705b5a1c8e3f7d2b94607c3e9a1f5d8b2e4c
+                            </div>
+                            <div class="text-emerald-500/75 break-all tracking-wider">
+                                CIPHER_C: a94f8e2c1b7d603e9f4a8c2b5d1e7f3a9c0b4e8d2f6a1c7e3b9d5f0a8c4e2b1d
+                            </div>
+                        </div>
+                    ` : `
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-64 sm:h-80 object-cover rounded-xl border border-gray-800">
+                    `}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div class="space-y-2">
+                            <h4 class="font-tech text-xs uppercase text-cyan-400 font-bold">// PROBLEM_OR_OBJECTIVE</h4>
+                            <p class="text-sm text-gray-300 leading-relaxed">${project.details.problem}</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-tech text-xs uppercase text-emerald-400 font-bold">// MATHEMATICAL_OR_ANALYTICAL_SOLUTION</h4>
+                            <p class="text-sm text-gray-300 leading-relaxed">${project.details.solution}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gray-950 border border-gray-800 space-y-3 font-tech">
+                        <div class="text-xs text-purple-400 font-bold uppercase">// TOOLS & METHODOLOGY</div>
+                        <div class="flex flex-wrap gap-2">
+                            ${project.details.techStack.map(t => `<span class="px-2.5 py-1 rounded bg-gray-900 border border-gray-800 text-xs text-gray-300">${t}</span>`).join('')}
+                        </div>
+                        <div class="text-xs text-emerald-400 pt-2 border-t border-gray-900">
+                            <strong>Impact & Metrics:</strong> ${project.details.metrics}
+                        </div>
+                    </div>
+
+                    ${reportSectionHtml}
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close Modal on clicking background
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+
+        /* =========================================================================
+         * UTILITY ACTIONS (Clipboard & Toast)
+         * ========================================================================= */
+        function copyEncryptedEmail() {
+            copyToClipboard(PORTFOLIO_DATA.profile.email);
+            showToast(`Email copied: ${PORTFOLIO_DATA.profile.email}`);
+        }
+
+        function copyPhoneNumber() {
+            copyToClipboard(PORTFOLIO_DATA.profile.phone);
+            showToast(`Phone copied: ${PORTFOLIO_DATA.profile.phone}`);
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
