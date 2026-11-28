@@ -2,7 +2,7 @@
 
 Welcome to my project portfolio! Here you can explore my work, live demos, and detailed project documentation.
 
-🌐 **Live Portfolio Website:** [View My Portfolio](https://your-portfolio-link.com)  
+🌐 **Live Portfolio Website:** [View My Portfolio](https://fascinating-selkie-a4b63d.netlify.app/)  
 📂 **Project Reports & Docs:** [Project Report (Drive)](https://drive.google.com/drive/folders/1VyYUOHXv9kEUCUbKVyK-m-xBRRA-qPnA?usp=drive_link) 
 
 ---
